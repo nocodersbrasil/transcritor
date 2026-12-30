@@ -1,0 +1,32 @@
+# Ambiente e arquivos gerados
+.venv/
+__pycache__/
+*.pyc
+modelos/
+temporarios/
+
+# Banco de dados (historico do usuario)
+*.db
+*.db-*
+
+# Audios e videos nunca entram no git
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.flac
+*.wma
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# Audio de teste do instalador
+.teste-*/
+
+# Aulas 5.02 e 8.03: o arquivo guardado antes do defeito e as copias do historico
+*.antes-da-aula
+/copias/

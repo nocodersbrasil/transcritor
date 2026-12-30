@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transcritor</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <h1>Transcritor</h1>
+    <p>Transforme vídeo e áudio em texto, sem sair do seu computador.</p>
+    <nav aria-label="Partes do app">
+      <button id="aba-nova" class="aba" type="button">Nova transcrição</button>
+      <button id="aba-historico" class="aba" type="button">Histórico</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="aviso" class="aviso" role="alert" hidden></div>
+
+    <!-- 1. Enviar -->
+    <form id="tela-enviar" class="cartao" hidden>
+      <label id="soltar" class="soltar">
+        <input id="arquivo" type="file" class="escondido"
+               accept=".mp4,.mov,.mkv,.avi,.webm,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.wma">
+        <strong id="soltar-titulo">Arraste o vídeo ou áudio para cá</strong>
+        <span id="soltar-detalhe">ou clique para escolher no computador</span>
+      </label>
+      <p class="dica"><strong>Vídeo:</strong> MP4, MOV, MKV, AVI ou WEBM.
+        <strong>Áudio:</strong> MP3, WAV, M4A, AAC, OGG, OPUS, FLAC ou WMA.<br>
+        Um arquivo por vez, até 4 GB.</p>
+
+      <fieldset>
+        <legend>Qualidade</legend>
+        <label class="opcao">
+          <input type="radio" name="qualidade" value="rapida" checked>
+          <span><strong>Rápida</strong> Fica pronta antes. Pode errar palavras e pular frases.</span>
+        </label>
+        <label class="opcao">
+          <input type="radio" name="qualidade" value="melhor">
+          <span><strong>Melhor</strong> Erra menos. Use para legendas e textos que vai publicar.</span>
+        </label>
+      </fieldset>
+
+      <p id="aviso-download" class="nota" hidden>
+        <strong>Primeiro uso desta qualidade:</strong> o Transcritor vai baixar <span id="tamanho-download"></span> da internet.
+        Isso acontece uma vez só. Se parar no meio, continua de onde parou.
+      </p>
+
+      <button id="transcrever" class="principal" type="submit" disabled>Transcrever</button>
+    </form>
+
+    <!-- 2. Andamento -->
+    <section id="tela-andamento" class="cartao" hidden>
+      <p class="nome-arquivo" id="andamento-nome"></p>
+      <h2 id="andamento-titulo" aria-live="polite"></h2>
+      <div id="barra" class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+           aria-label="Andamento"><div id="barra-cheia"></div></div>
+      <div class="linha">
+        <span id="andamento-detalhe"></span>
+        <span>Tempo: <span id="andamento-tempo">0:00</span></span>
+      </div>
+      <ol id="passos" class="passos">
+        <li data-etapa="baixando_modelo">Baixar esta qualidade</li>
+        <li data-etapa="preparando_audio">Preparar o áudio</li>
+        <li data-etapa="transcrevendo">Transcrever</li>
+      </ol>
+      <button id="cancelar" class="secundario" type="button">Cancelar</button>
+    </section>
+
+    <!-- 3. Resultado -->
+    <section id="tela-resultado" class="cartao" hidden>
+      <button id="voltar" class="ligacao" type="button">Voltar ao histórico</button>
+      <p class="nome-arquivo" id="resultado-nome"></p>
+      <h2 id="resultado-titulo">Pronto</h2>
+      <p id="resultado-dados" class="dica"></p>
+      <div class="botoes">
+        <button id="copiar" class="principal" type="button">Copiar texto</button>
+        <a class="secundario" id="baixar-txt" download>Baixar TXT</a>
+        <a class="secundario" id="baixar-srt" download>Baixar legenda (SRT)</a>
+        <button id="outro" class="secundario" type="button">Transcrever outro arquivo</button>
+        <button id="excluir" class="secundario excluir" type="button">Excluir</button>
+      </div>
+      <div id="texto" class="texto" tabindex="0" aria-label="Texto transcrito"></div>
+    </section>
+
+    <!-- 4. Histórico -->
+    <section id="tela-historico" class="cartao" hidden>
+      <input id="busca" type="search" maxlength="200" autocomplete="off"
+             placeholder="Buscar no nome ou no texto" aria-label="Buscar no nome ou no texto">
+      <p id="historico-total" class="dica" aria-live="polite"></p>
+      <ul id="lista" class="lista"></ul>
+      <button id="mais" class="secundario" type="button" hidden>Mostrar mais</button>
+      <p class="dica">Os textos ficam só neste computador, na pasta <span id="pasta-historico"></span></p>
+    </section>
+  </main>
+
+  <footer>Para fechar o Transcritor, feche a janela preta que abriu junto com ele.</footer>
+
+  <dialog id="confirmar-exclusao">
+    <h2>Excluir do histórico?</h2>
+    <p><strong id="exclusao-nome"></strong></p>
+    <p>O texto e os tempos serão apagados e não dá para desfazer.
+      O seu arquivo original não é tocado.</p>
+    <div class="botoes">
+      <button id="exclusao-sim" class="perigo" type="button">Sim, excluir</button>
+      <button id="exclusao-nao" class="secundario" type="button">Não, manter</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirmar">
+    <h2>Cancelar a transcrição?</h2>
+    <p id="confirmar-texto"></p>
+    <div class="botoes">
+      <button id="confirmar-sim" class="perigo" type="button">Sim, cancelar</button>
+      <button id="confirmar-nao" class="secundario" type="button">Não, continuar</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
